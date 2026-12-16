@@ -1,0 +1,5 @@
+model,cv_avg_precision,cv_roc_auc,threshold,test_avg_precision,test_roc_auc,f1_at_0.5,recall_at_0.5,precision,recall,f1,tp,fp,fn,tn
+logreg_unweighted,0.1225,0.6727,0.1355,0.1653,0.7389,0.0,0.0,0.25,0.3846,0.303,10,30,16,336
+logreg_weighted,0.1249,0.6675,0.6981,0.1988,0.7656,0.229,0.5769,0.2564,0.3846,0.3077,10,29,16,337
+forest_unweighted,0.1799,0.7359,0.1353,0.2221,0.7786,0.0,0.0,0.2083,0.3846,0.2703,10,38,16,328
+forest_weighted,0.1856,0.7345,0.1846,0.2546,0.8176,0.0,0.0,0.2571,0.3462,0.2951,9,26,17,340

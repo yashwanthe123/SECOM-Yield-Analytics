@@ -1,0 +1,67 @@
+/// One row per run with model scores
+table runs_scored
+
+	column run_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column run_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		summarizeBy: none
+		sourceColumn: run_ts
+
+	column run_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: run_date
+
+	column is_fail
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_fail
+
+	column split
+		dataType: string
+		summarizeBy: none
+		sourceColumn: split
+
+	column fail_probability
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: fail_probability
+
+	column predicted_fail
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: predicted_fail
+
+	column anomaly_score
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: anomaly_score
+
+	column anomaly_alert
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: anomaly_alert
+
+	partition runs_scored = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\runs_scored.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"run_id", Int64.Type}, {"run_ts", type datetime}, {"run_date", type date}, {"is_fail", Int64.Type}, {"split", type text}, {"fail_probability", type number}, {"predicted_fail", Int64.Type}, {"anomaly_score", type number}, {"anomaly_alert", Int64.Type}}, "en-US")
+				in
+				    Typed
+

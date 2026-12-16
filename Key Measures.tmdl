@@ -1,0 +1,56 @@
+/// All DAX measures live here
+table 'Key Measures'
+
+	measure 'Total Runs' = SUM(daily_yield[runs])
+		formatString: #,0
+
+	measure 'Failed Runs' = SUM(daily_yield[fails])
+		formatString: #,0
+
+	measure 'Fail Rate' = DIVIDE([Failed Runs], [Total Runs])
+		formatString: 0.0%
+
+	measure Yield = 1 - [Fail Rate]
+		formatString: 0.0%
+
+	measure 'Rolling 7d Yield' = AVERAGE(daily_yield[rolling_yield])
+		formatString: 0.0%
+
+	measure 'Rolling 7d Fail Rate' = AVERAGE(daily_yield[rolling_fail_rate])
+		formatString: 0.0%
+
+	measure 'Warning Limit' = AVERAGE(daily_yield[warn_limit])
+		formatString: 0.0%
+
+	measure 'Alarm Limit' = AVERAGE(daily_yield[alarm_limit])
+		formatString: 0.0%
+
+	measure 'Drift Alarm Days' = COUNTROWS(FILTER(daily_yield, daily_yield[drift_status] = "ALARM")) + 0
+		formatString: 0
+
+	measure 'Anomaly Alerts' = SUM(runs_scored[anomaly_alert])
+		formatString: #,0
+
+	measure 'Fail Rate In Alerts' = CALCULATE(DIVIDE(SUM(runs_scored[is_fail]), COUNTROWS(runs_scored)), runs_scored[anomaly_alert] = 1)
+		formatString: 0.0%
+
+	measure 'Sensor Importance' = SUM(sensor_ranking[forest_importance])
+		formatString: 0.00%
+
+	measure 'Excursion Rate' = DIVIDE(SUM(sensor_weekly_trend[excursions]), SUM(sensor_weekly_trend[readings]))
+		formatString: 0.0%
+
+	column x
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: x
+
+	partition 'Key Measures' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [x = text], {})
+				in
+				    Source
+

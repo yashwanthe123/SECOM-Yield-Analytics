@@ -1,0 +1,153 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "sensor_table",
+  "position": {
+    "x": 650,
+    "y": 392,
+    "z": 16000,
+    "width": 610,
+    "height": 316,
+    "tabOrder": 16000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sensor_ranking"
+                    }
+                  },
+                  "Property": "rank"
+                }
+              },
+              "queryRef": "sensor_ranking.rank",
+              "nativeQueryRef": "rank",
+              "displayName": "Rank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sensor_ranking"
+                    }
+                  },
+                  "Property": "sensor"
+                }
+              },
+              "queryRef": "sensor_ranking.sensor",
+              "nativeQueryRef": "sensor",
+              "displayName": "Sensor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sensor_ranking"
+                    }
+                  },
+                  "Property": "direction"
+                }
+              },
+              "queryRef": "sensor_ranking.direction",
+              "nativeQueryRef": "direction",
+              "displayName": "Direction"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sensor_ranking"
+                    }
+                  },
+                  "Property": "q_value"
+                }
+              },
+              "queryRef": "sensor_ranking.q_value",
+              "nativeQueryRef": "q_value",
+              "displayName": "q-value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sensor_ranking"
+                    }
+                  },
+                  "Property": "excursions"
+                }
+              },
+              "queryRef": "sensor_ranking.excursions",
+              "nativeQueryRef": "excursions",
+              "displayName": "Excursions"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sensor_ranking"
+                    }
+                  },
+                  "Property": "fail_rate_when_out"
+                }
+              },
+              "queryRef": "sensor_ranking.fail_rate_when_out",
+              "nativeQueryRef": "fail_rate_when_out",
+              "displayName": "Fail rate when out"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "sensor_ranking"
+                  }
+                },
+                "Property": "rank"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sensor ranking'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

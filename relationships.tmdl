@@ -1,0 +1,8 @@
+relationship runs_to_day
+	fromColumn: runs_scored.run_date
+	toColumn: daily_yield.run_date
+
+relationship weekly_to_sensor
+	fromColumn: sensor_weekly_trend.sensor
+	toColumn: sensor_ranking.sensor
+

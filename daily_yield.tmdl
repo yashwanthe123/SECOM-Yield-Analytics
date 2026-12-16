@@ -1,0 +1,99 @@
+/// One row per production day, from sql/01_daily_yield.sql
+table daily_yield
+	dataCategory: Time
+
+	column run_date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: run_date
+
+	column runs
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: runs
+
+	column fails
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: fails
+
+	column daily_yield
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: daily_yield
+
+	column fail_rate
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: fail_rate
+
+	column yield_change
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: yield_change
+
+	column rolling_runs
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: rolling_runs
+
+	column rolling_fails
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: rolling_fails
+
+	column rolling_yield
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: rolling_yield
+
+	column rolling_fail_rate
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: rolling_fail_rate
+
+	column baseline_fail_rate
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: baseline_fail_rate
+
+	column warn_limit
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: warn_limit
+
+	column alarm_limit
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: alarm_limit
+
+	column drift_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: drift_status
+
+	partition daily_yield = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\daily_yield.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"run_date", type date}, {"runs", Int64.Type}, {"fails", Int64.Type}, {"daily_yield", type number}, {"fail_rate", type number}, {"yield_change", type number}, {"rolling_runs", Int64.Type}, {"rolling_fails", Int64.Type}, {"rolling_yield", type number}, {"rolling_fail_rate", type number}, {"baseline_fail_rate", type number}, {"warn_limit", type number}, {"alarm_limit", type number}, {"drift_status", type text}}, "en-US")
+				in
+				    Typed
+

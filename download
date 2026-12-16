@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.vscode/
+.idea/
+
+# rebuilt by run_pipeline.py
+data/bronze/
+data/silver/
+data/gold/
+logs/
+spark-warehouse/
+metastore_db/
+derby.log
+artifacts/
+
+# Power BI local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix

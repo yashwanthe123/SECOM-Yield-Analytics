@@ -1,0 +1,21 @@
+checked_at,layer,check,status,detail
+2026-12-16T11:58:11,bronze,schema_sensors,PASS,"590 sensor columns, expected 590"
+2026-12-16T11:58:11,bronze,schema_key_columns,PASS,missing: none
+2026-12-16T11:58:11,bronze,rowcount_file_vs_bronze,PASS,file=1567 bronze=1567
+2026-12-16T11:58:11,bronze,rowcount_expected,PASS,"1567 rows, expected 1567"
+2026-12-16T11:58:15,bronze,null_threshold,PASS,"4.54% missing, limit 10%"
+2026-12-16T11:58:15,bronze,label_values,PASS,0 rows with a label other than -1/1
+2026-12-16T11:58:22,bronze,values_numeric,PASS,0 non-numeric sensor values
+2026-12-16T11:58:46,silver,schema_runs,PASS,"run_id:int, run_ts:timestamp, run_date:date, is_fail:int"
+2026-12-16T11:58:47,silver,rowcount_bronze_vs_silver,PASS,bronze=1567 - duplicates=0 -> runs=1567 wide=1567
+2026-12-16T11:58:47,silver,run_id_unique,PASS,1567 distinct ids in 1567 rows
+2026-12-16T11:58:48,silver,no_null_keys,PASS,0 rows without timestamp or label
+2026-12-16T11:58:48,silver,date_range,PASS,2008-07-19 to 2008-10-17
+2026-12-16T11:58:48,silver,timestamps_in_order,PASS,0 runs go back in time
+2026-12-16T11:58:48,silver,sensors_kept,PASS,"446 kept, minimum 300"
+2026-12-16T11:58:48,silver,sensor_reconciliation,PASS,590 sensors in catalog
+2026-12-16T11:58:49,silver,null_threshold,PASS,"1.56% missing, limit 3%"
+2026-12-16T11:58:49,silver,sparse_sensors,WARN,4 kept sensors over 40% missing
+2026-12-16T11:58:49,silver,rowcount_wide_vs_long,PASS,long=688014 non-null cells=688014
+2026-12-16T11:58:58,gold,daily_totals_reconcile,PASS,"runs 1567=1567, fails 104=104"
+2026-12-16T11:58:58,gold,yield_between_0_and_1,PASS,0 bad rows

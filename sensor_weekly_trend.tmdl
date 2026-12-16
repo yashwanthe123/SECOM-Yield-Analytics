@@ -1,0 +1,67 @@
+/// Weekly excursion rate for the top sensors
+table sensor_weekly_trend
+
+	column sensor
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sensor
+
+	column week_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: week_start
+
+	column readings
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: readings
+
+	column excursions
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: excursions
+
+	column failed_excursions
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: failed_excursions
+
+	column excursion_rate
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: excursion_rate
+
+	column change_vs_prev_week
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: change_vs_prev_week
+
+	column rolling_4wk_rate
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: rolling_4wk_rate
+
+	column rank_in_week
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: rank_in_week
+
+	partition sensor_weekly_trend = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\sensor_weekly_trend.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"sensor", type text}, {"week_start", type date}, {"readings", Int64.Type}, {"excursions", Int64.Type}, {"failed_excursions", Int64.Type}, {"excursion_rate", type number}, {"change_vs_prev_week", type number}, {"rolling_4wk_rate", type number}, {"rank_in_week", Int64.Type}}, "en-US")
+				in
+				    Typed
+

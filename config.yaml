@@ -1,0 +1,38 @@
+paths:
+  raw: data/raw/uci-secom.csv
+  bronze: data/bronze
+  silver: data/silver
+  gold: data/gold
+  powerbi: powerbi/data
+  reports: reports
+  logs: logs
+
+expected:
+  rows: 1567
+  sensors: 590
+  date_min: "2008-07-01"
+  date_max: "2008-10-31"
+
+silver:
+  max_null_pct: 0.50        # sensors with more missing than this are dropped
+
+quality:
+  bronze_null_pct_fail: 0.10   # stop the run if overall missing % goes above this
+  silver_null_pct_fail: 0.03
+  sensor_null_pct_warn: 0.40   # warn when a kept sensor is this empty
+  min_sensors_kept: 300
+
+drift:
+  rolling_days: 7
+  warn_sigma: 2
+  alarm_sigma: 3
+
+excursion:
+  iqr_multiplier: 3.0          # reading is an excursion outside Q1 - k*IQR .. Q3 + k*IQR
+
+model:
+  seed: 42
+  test_size: 0.25
+  cv_folds: 5
+  contamination: 0.05          # share of runs the Isolation Forest should alert on
+  top_sensors: 15

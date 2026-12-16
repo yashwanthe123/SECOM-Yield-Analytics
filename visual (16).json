@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "fail_rate_drift",
+  "position": {
+    "x": 645,
+    "y": 204,
+    "z": 9000,
+    "width": 615,
+    "height": 248,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "daily_yield"
+                    }
+                  },
+                  "Property": "run_date"
+                }
+              },
+              "queryRef": "daily_yield.run_date",
+              "nativeQueryRef": "run_date"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Rolling 7d Fail Rate"
+                }
+              },
+              "queryRef": "Key Measures.Rolling 7d Fail Rate",
+              "nativeQueryRef": "Rolling 7d Fail Rate",
+              "displayName": "7-day fail rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Warning Limit"
+                }
+              },
+              "queryRef": "Key Measures.Warning Limit",
+              "nativeQueryRef": "Warning Limit"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Alarm Limit"
+                }
+              },
+              "queryRef": "Key Measures.Alarm Limit",
+              "nativeQueryRef": "Alarm Limit"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'7-day fail rate against drift limits'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

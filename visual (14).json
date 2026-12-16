@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "daily_yield",
+  "position": {
+    "x": 20,
+    "y": 204,
+    "z": 8000,
+    "width": 615,
+    "height": 248,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "daily_yield"
+                    }
+                  },
+                  "Property": "run_date"
+                }
+              },
+              "queryRef": "daily_yield.run_date",
+              "nativeQueryRef": "run_date"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Yield"
+                }
+              },
+              "queryRef": "Key Measures.Yield",
+              "nativeQueryRef": "Yield",
+              "displayName": "Daily yield"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Rolling 7d Yield"
+                }
+              },
+              "queryRef": "Key Measures.Rolling 7d Yield",
+              "nativeQueryRef": "Rolling 7d Yield",
+              "displayName": "7-day yield"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Daily yield and 7-day yield'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

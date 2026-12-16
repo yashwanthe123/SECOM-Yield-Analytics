@@ -1,0 +1,153 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "run_table",
+  "position": {
+    "x": 20,
+    "y": 392,
+    "z": 15000,
+    "width": 610,
+    "height": 316,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "runs_scored"
+                    }
+                  },
+                  "Property": "run_id"
+                }
+              },
+              "queryRef": "runs_scored.run_id",
+              "nativeQueryRef": "run_id",
+              "displayName": "Run"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "runs_scored"
+                    }
+                  },
+                  "Property": "run_ts"
+                }
+              },
+              "queryRef": "runs_scored.run_ts",
+              "nativeQueryRef": "run_ts",
+              "displayName": "Time"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "runs_scored"
+                    }
+                  },
+                  "Property": "anomaly_score"
+                }
+              },
+              "queryRef": "runs_scored.anomaly_score",
+              "nativeQueryRef": "anomaly_score",
+              "displayName": "Anomaly score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "runs_scored"
+                    }
+                  },
+                  "Property": "anomaly_alert"
+                }
+              },
+              "queryRef": "runs_scored.anomaly_alert",
+              "nativeQueryRef": "anomaly_alert",
+              "displayName": "Alert"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "runs_scored"
+                    }
+                  },
+                  "Property": "fail_probability"
+                }
+              },
+              "queryRef": "runs_scored.fail_probability",
+              "nativeQueryRef": "fail_probability",
+              "displayName": "Fail probability"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "runs_scored"
+                    }
+                  },
+                  "Property": "is_fail"
+                }
+              },
+              "queryRef": "runs_scored.is_fail",
+              "nativeQueryRef": "is_fail",
+              "displayName": "Failed"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "runs_scored"
+                  }
+                },
+                "Property": "anomaly_score"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Runs, strangest first'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
